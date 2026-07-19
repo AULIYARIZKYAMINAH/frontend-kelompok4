@@ -1,0 +1,9 @@
+  body{font-family:'Inter',sans-serif;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:#c7d2fe;border-radius:8px;}
+  .fade-in{animation:fadeIn .25s ease-out;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .spin{animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toggle-checkbox:checked{right:0;border-color:#2457eb;}
+  .toggle-checkbox:checked + .toggle-label{background-color:#2457eb;}

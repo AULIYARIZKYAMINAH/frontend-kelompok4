@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEMS - Smart Energy Monitoring System (ESP32)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50:'#eef4ff',100:'#dbe7fe',200:'#bfd6fe',300:'#93bbfd',400:'#5f97fa',
+            500:'#3b76f6',600:'#2457eb',700:'#1c44d6',800:'#1d39ac',900:'#1c3489'
+          }
+        },
+        fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div id="app"></div>
+
+<!-- ============================================================
+     SEMS FRONTEND — vanilla JS + Tailwind, dipecah per-file
+     Konek ke backend FastAPI (lihat konfigurasi API_BASE di js/state.js)
+     Urutan <script> di bawah PENTING — file belakangan bisa pakai
+     function/variable dari file sebelumnya (semua share 1 global scope).
+     ============================================================ -->
+
+<!-- Core: state, ikon, helper API, toast -->
+<script src="js/state.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/api.js"></script>
+<script src="js/toast.js"></script>
+<script src="js/helpers.js"></script>
+
+<!-- Layout shell (sidebar/topbar) + router -->
+<script src="js/shell.js"></script>
+<script src="js/router.js"></script>
+
+<!-- Live data: WebSocket + polling fallback -->
+<script src="js/live.js"></script>
+
+<!-- Halaman login -->
+<script src="js/pages/login.js"></script>
+
+<!-- Halaman-halaman (satu file per halaman) -->
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/sensor.js"></script>
+<script src="js/pages/devices.js"></script>
+<script src="js/pages/history.js"></script>
+<script src="js/pages/aktuator.js"></script>
+<script src="js/pages/log.js"></script>
+<script src="js/pages/users.js"></script>
+<script src="js/pages/mqtt.js"></script>
+
+<!-- Event binding (tombol, form) untuk semua halaman -->
+<script src="js/events.js"></script>
+
+<!-- Inisialisasi -->
+<script src="js/main.js"></script>
+</body>
+</html>
